@@ -1,20 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_memset.c                                        :+:      :+:    :+:   */
+/*   ft_putchar_fd.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/21 09:58:57 by clbranas          #+#    #+#             */
-/*   Updated: 2026/10/28 11:03:06 by clbranas         ###   ########.fr       */
+/*   Created: 2026/10/23 16:28:14 by clbranas          #+#    #+#             */
+/*   Updated: 2026/10/30 16:34:43 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "../ft_printf.h"
 
-void	*ft_memset(void *s, int c, size_t n)
+void	ft_putchar_fd(char c, int fd)
 {
-	while (n--)
-		((unsigned char *) s)[n] = c;
-	return (s);
+	write(fd, &c, 1);
 }

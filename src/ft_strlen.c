@@ -1,27 +1,23 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_lstclear.c                                      :+:      :+:    :+:   */
+/*   ft_strlen.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/24 01:59:58 by clbranas          #+#    #+#             */
-/*   Updated: 2026/10/28 12:36:53 by clbranas         ###   ########.fr       */
+/*   Created: 2026/10/20 11:55:16 by clbranas          #+#    #+#             */
+/*   Updated: 2026/10/30 16:34:51 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "../ft_printf.h"
 
-void	ft_lstclear(t_list **lst, void (*del)(void*))
+size_t	ft_strlen(const char *s)
 {
-	t_list	*tmp;
+	int	i;
 
-	if (!lst)
-		return ;
-	while (*lst)
-	{
-		tmp = (*lst)->next;
-		ft_lstdelone(*lst, del);
-		*lst = tmp;
-	}
+	i = 0;
+	while (s[i])
+		i++;
+	return (i);
 }

@@ -1,40 +1,37 @@
 CC = cc
-CFLAGS = -Wall -Werror -Wextra
-NAME = libftprintf.a
-TEST = test
-
-LIBFT_DIR = ./libft
-LIBFT = $(LIBFT_DIR)/libft.a
+CFLAGS = -Wall -Werror -Wextra -g
+NAME = printf.a
+BIN = bin
 
 SOURCES = \
 	ft_printf.c \
-	conversion.c
+	conversion.c \
+	main.c \
+	src/ft_itoa.c \
+	src/ft_putchar_fd.c \
+	src/ft_putnbr_fd.c \
+	src/ft_putstr_fd.c \
+	src/ft_strlen.c \
+	src/ft_calloc.c \
+	src/ft_bzero.c \
 
-OBJECTS = $(SOURCES:.c=.o)
+OBJECTS = $(addprefix $(BIN)/, $(SOURCES:.c=.o))
 
 all: $(NAME)
 
-$(NAME): $(OBJECTS) $(LIBFT)
-	cp $(LIBFT) $(NAME)
+$(NAME): $(OBJECTS)
 	ar rcs $(NAME) $(OBJECTS)
 
-$(LIBFT):
-	$(MAKE) -C $(LIBFT_DIR)
-
-%.o: %.c printf.h
-	$(CC) $(CFLAGS) -I$(LIBFT_DIR) -c $< -o $@
-
-$(TEST): $(NAME) main.c
-	$(CC) $(CFLAGS) -I$(LIBFT_DIR) main.c $(NAME) -o $(TEST)
+$(BIN)/%.o: %.c ft_printf.h
+	mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(OBJECTS)
-	$(MAKE) -C $(LIBFT_DIR) clean
+	rm -rf $(BIN)
 
 fclean: clean
-	rm -f $(NAME) $(TEST)
-	$(MAKE) -C $(LIBFT_DIR) fclean
+	rm -f $(NAME)
 
-re: fclean all $(TEST)
+re: fclean all
 
 .PHONY: all clean fclean re

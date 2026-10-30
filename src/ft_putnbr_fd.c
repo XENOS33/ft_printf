@@ -1,41 +1,33 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_memmove.c                                       :+:      :+:    :+:   */
+/*   ft_putnbr_fd.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/21 15:47:17 by clbranas          #+#    #+#             */
-/*   Updated: 2026/10/28 23:02:18 by clbranas         ###   ########.fr       */
+/*   Created: 2026/10/23 16:48:01 by clbranas          #+#    #+#             */
+/*   Updated: 2026/10/30 16:34:43 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "../ft_printf.h"
 
-void	*ft_memmove(void *dest, const void *src, size_t n)
+void	ft_putnbr_fd(int n, int fd)
 {
-	size_t			i;
-	unsigned char	*d;
-	unsigned char	*s;
+	char	c;
 
-	if (!dest && !src)
-		return (NULL);
-	d = (unsigned char *)dest;
-	s = (unsigned char *)src;
-	if (d > s && d < s + n)
+	if (n == -2147483648)
 	{
-		i = n;
-		while (i--)
-			d[i] = s[i];
+		write (fd, "-2147483648", 11);
+		return ;
 	}
-	else
+	if (n < 0)
 	{
-		i = 0;
-		while (i < n)
-		{
-			d[i] = s[i];
-			i++;
-		}
+		write (fd, "-", 1);
+		n *= -1;
 	}
-	return (dest);
+	if (n >= 10)
+		ft_putnbr_fd(n / 10, fd);
+	c = n % 10 + '0';
+	write (fd, &c, 1);
 }

@@ -1,22 +1,26 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_memcpy.c                                        :+:      :+:    :+:   */
+/*   ft_calloc.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/21 10:42:14 by clbranas          #+#    #+#             */
-/*   Updated: 2026/10/28 11:01:28 by clbranas         ###   ########.fr       */
+/*   Created: 2026/10/22 20:39:54 by clbranas          #+#    #+#             */
+/*   Updated: 2026/10/30 16:39:01 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "../ft_printf.h"
 
-void	*ft_memcpy(void *dest, const void *src, size_t n)
+void	*ft_calloc(size_t n, size_t size)
 {
-	if (!dest && !src)
+	void	*s;
+
+	if (size != 0 && n > SIZE_MAX / size)
 		return (NULL);
-	while (n-- != 0)
-		((unsigned char *)dest)[n] = ((unsigned char *)src)[n];
-	return (dest);
+	s = malloc(n * size);
+	if (!s)
+		return (NULL);
+	ft_bzero(s, n * size);
+	return (s);
 }

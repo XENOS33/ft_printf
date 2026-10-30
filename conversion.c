@@ -6,7 +6,7 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 20:48:44 by clbranas          #+#    #+#             */
-/*   Updated: 2026/10/30 02:49:38 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/10/30 14:47:41 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,15 +77,15 @@ static int	p_point(unsigned long n)
 
 static int  p_hex(unsigned int n, char type)
 {
-    char *hex;
-    int count;
+	char *hex;
+	int count;
 
-    count = 0;
-    if (type == 'X')
-        hex = "0123456789ABCDEF";
-    else
-        hex = "0123456789abcdef";
-    if (n >= 16)
+	count = 0;
+	if (type == 'X')
+		hex = "0123456789ABCDEF";
+	else
+		hex = "0123456789abcdef";
+	if (n >= 16)
 		count += p_hex(n / 16, type);
 	ft_putchar_fd(hex[n % 16], 1);
 	return (count + 1);
@@ -102,9 +102,9 @@ int	conversion(char c, va_list args)
 	if (c == '%')
 		return (p_char('%'));
 	if (c == 'u')
-        return (p_unsigned(va_arg(args, unsigned int)));
-    if (c == 'x' || c == 'X')
-        return (p_hex(va_arg(args, unsigned int), c));
+		return (p_unsigned(va_arg(args, unsigned int)));
+	if (c == 'x' || c == 'X')
+		return (p_hex(va_arg(args, unsigned int), c));
     if (c == 'p')
         return (p_point((unsigned long)va_arg(args, void *)));
     return (0);
