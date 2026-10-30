@@ -6,13 +6,12 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 20:50:23 by clbranas          #+#    #+#             */
-/*   Updated: 2026/10/30 18:19:55 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/10/30 21:50:15 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 #include <unistd.h>
-#include <stdio.h>
 
 int	ft_printf(const char *type, ...)
 {

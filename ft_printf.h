@@ -6,7 +6,7 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 20:57:03 by clbranas          #+#    #+#             */
-/*   Updated: 2026/10/30 18:19:21 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/10/30 22:00:21 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,11 +20,16 @@
 
 int		ft_printf(const char *format, ...);
 int		conversion(char c, va_list args);
+int		p_hex(unsigned int n, char type);
+int		p_hex(unsigned int n, char type);
+int		ft_hex(char c, va_list args);
+size_t	ft_strlen(const char *s);
 char	*ft_itoa(int n);
 void	ft_putchar_fd(char c, int fd);
 void	ft_putstr_fd(char *s, int fd);
-size_t	ft_strlen(const char *s);
 void	*ft_calloc(size_t n, size_t size);
 void	ft_bzero(void *s, size_t n);
+int		p_hex(unsigned int n, char type);
+int		p_point(unsigned long n);
 
 #endif

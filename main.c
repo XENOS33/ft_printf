@@ -6,11 +6,13 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 22:37:44 by clbranas          #+#    #+#             */
-/*   Updated: 2026/10/30 18:18:50 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/10/30 21:53:09 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
+#include <stdint.h>
+#include <limits.h>
 
 int	main(void)
 {
@@ -19,6 +21,5 @@ int	main(void)
 	ft_printf("Nombre: %d\n", -2147483648);
 	ft_printf("Negatif: %u\n", -1);
 	ft_printf("100%%\n");
-	ft_printf("Pointeru: %p\n", 123456);
 	return (0);
 }

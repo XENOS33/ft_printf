@@ -1,18 +1,19 @@
+
 CC = cc
 CFLAGS = -Wall -Werror -Wextra -g
-NAME = printf.a
+NAME = libftprintf.a
 BIN = bin
 
 SOURCES = \
 	ft_printf.c \
 	conversion.c \
-	main.c \
+	src/ft_hex.c \
 	src/ft_itoa.c \
 	src/ft_putchar_fd.c \
 	src/ft_putstr_fd.c \
 	src/ft_strlen.c \
 	src/ft_calloc.c \
-	src/ft_bzero.c \
+	src/ft_bzero.c
 
 OBJECTS = $(addprefix $(BIN)/, $(SOURCES:.c=.o))
 
