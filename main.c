@@ -6,7 +6,7 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 22:37:44 by clbranas          #+#    #+#             */
-/*   Updated: 2026/10/30 16:45:00 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/10/30 18:18:50 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 int	main(void)
 {
-	ft_printf("Hello %s\n", "pedale");
+	ft_printf("Hello %s\n", "ca va ?");
 	ft_printf("Char: %c\n", 'A');
 	ft_printf("Nombre: %d\n", -2147483648);
 	ft_printf("Negatif: %u\n", -1);

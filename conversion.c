@@ -6,17 +6,11 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 20:48:44 by clbranas          #+#    #+#             */
-/*   Updated: 2026/10/30 14:47:41 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/10/30 18:21:52 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
-
-static int	p_char(int c)
-{
-	ft_putchar_fd(c, 1);
-	return (1);
-}
 
 static int	p_str(char *s)
 {
@@ -64,7 +58,7 @@ static int	p_point_hex(unsigned long n)
 	return (count + 1);
 }
 
-static int	p_point(unsigned long n)
+static	int	p_point(unsigned long n)
 {
 	if (n == 0)
 	{
@@ -75,10 +69,10 @@ static int	p_point(unsigned long n)
 	return (p_point_hex(n) + 2);
 }
 
-static int  p_hex(unsigned int n, char type)
+static	int	p_hex(unsigned int n, char type)
 {
-	char *hex;
-	int count;
+	char	*hex;
+	int		count;
 
 	count = 0;
 	if (type == 'X')
@@ -94,7 +88,10 @@ static int  p_hex(unsigned int n, char type)
 int	conversion(char c, va_list args)
 {
 	if (c == 'c')
-		return (p_char(va_arg(args, int)));
+	{
+		ft_putchar_fd(c, 1);
+		return (1);
+	}
 	if (c == 's')
 		return (p_str(va_arg(args, char *)));
 	if (c == 'd' || c == 'i')
@@ -105,7 +102,7 @@ int	conversion(char c, va_list args)
 		return (p_unsigned(va_arg(args, unsigned int)));
 	if (c == 'x' || c == 'X')
 		return (p_hex(va_arg(args, unsigned int), c));
-    if (c == 'p')
-        return (p_point((unsigned long)va_arg(args, void *)));
-    return (0);
+	if (c == 'p')
+		return (p_point((unsigned long)va_arg(args, void *)));
+	return (0);
 }

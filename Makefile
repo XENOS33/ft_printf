@@ -9,7 +9,6 @@ SOURCES = \
 	main.c \
 	src/ft_itoa.c \
 	src/ft_putchar_fd.c \
-	src/ft_putnbr_fd.c \
 	src/ft_putstr_fd.c \
 	src/ft_strlen.c \
 	src/ft_calloc.c \
