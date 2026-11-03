@@ -1,26 +1,20 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_calloc.c                                        :+:      :+:    :+:   */
+/*   ft_putstr_fd.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/22 20:39:54 by clbranas          #+#    #+#             */
-/*   Updated: 2026/10/30 16:39:01 by clbranas         ###   ########.fr       */
+/*   Created: 2026/10/23 16:32:56 by clbranas          #+#    #+#             */
+/*   Updated: 2026/11/03 13:41:20 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../ft_printf.h"
+#include "ft_printf.h"
 
-void	*ft_calloc(size_t n, size_t size)
+void	ft_putstr_fd(char *s, int fd)
 {
-	void	*s;
-
-	if (size != 0 && n > SIZE_MAX / size)
-		return (NULL);
-	s = malloc(n * size);
 	if (!s)
-		return (NULL);
-	ft_bzero(s, n * size);
-	return (s);
+		return ;
+	write(fd, s, ft_strlen(s));
 }

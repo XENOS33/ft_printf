@@ -1,25 +1,23 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   main.c                                             :+:      :+:    :+:   */
+/*   ft_strlen.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/29 22:37:44 by clbranas          #+#    #+#             */
-/*   Updated: 2026/10/30 21:53:09 by clbranas         ###   ########.fr       */
+/*   Created: 2026/10/20 11:55:16 by clbranas          #+#    #+#             */
+/*   Updated: 2026/11/03 13:41:22 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
-#include <stdint.h>
-#include <limits.h>
 
-int	main(void)
+size_t	ft_strlen(const char *s)
 {
-	ft_printf("Hello %s\n", "ca va ?");
-	ft_printf("Char: %c\n", 'A');
-	ft_printf("Nombre: %d\n", -2147483648);
-	ft_printf("Negatif: %u\n", -1);
-	ft_printf("100%%\n");
-	return (0);
+	int	i;
+
+	i = 0;
+	while (s[i])
+		i++;
+	return (i);
 }

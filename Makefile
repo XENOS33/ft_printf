@@ -2,32 +2,30 @@
 CC = cc
 CFLAGS = -Wall -Werror -Wextra -g
 NAME = libftprintf.a
-BIN = bin
 
 SOURCES = \
 	ft_printf.c \
 	conversion.c \
-	src/ft_hex.c \
-	src/ft_itoa.c \
-	src/ft_putchar_fd.c \
-	src/ft_putstr_fd.c \
-	src/ft_strlen.c \
-	src/ft_calloc.c \
-	src/ft_bzero.c
+	ft_hex.c \
+	ft_itoa.c \
+	ft_putchar_fd.c \
+	ft_putstr_fd.c \
+	ft_strlen.c \
+	ft_calloc.c \
+	ft_bzero.c
 
-OBJECTS = $(addprefix $(BIN)/, $(SOURCES:.c=.o))
+OBJECTS = $(SOURCES:.c=.o)
 
 all: $(NAME)
 
 $(NAME): $(OBJECTS)
 	ar rcs $(NAME) $(OBJECTS)
 
-$(BIN)/%.o: %.c ft_printf.h
-	mkdir -p $(dir $@)
+%.o: %.c ft_printf.h
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -rf $(BIN)
+	rm -rf $(OBJECTS)
 
 fclean: clean
 	rm -f $(NAME)

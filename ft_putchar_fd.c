@@ -1,20 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_putstr_fd.c                                     :+:      :+:    :+:   */
+/*   ft_putchar_fd.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/23 16:32:56 by clbranas          #+#    #+#             */
-/*   Updated: 2026/10/30 16:34:48 by clbranas         ###   ########.fr       */
+/*   Created: 2026/10/23 16:28:14 by clbranas          #+#    #+#             */
+/*   Updated: 2026/11/03 13:41:18 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../ft_printf.h"
+#include "ft_printf.h"
 
-void	ft_putstr_fd(char *s, int fd)
+void	ft_putchar_fd(char c, int fd)
 {
-	if (!s)
-		return ;
-	write(fd, s, ft_strlen(s));
+	write(fd, &c, 1);
 }
