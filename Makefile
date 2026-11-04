@@ -6,13 +6,13 @@ NAME = libftprintf.a
 SOURCES = \
 	ft_printf.c \
 	conversion.c \
-	ft_hex.c \
-	ft_itoa.c \
-	ft_putchar_fd.c \
-	ft_putstr_fd.c \
-	ft_strlen.c \
-	ft_calloc.c \
-	ft_bzero.c
+	src/ft_hex.c \
+	src/ft_itoa.c \
+	src/ft_putchar_fd.c \
+	src/ft_putstr_fd.c \
+	src/ft_strlen.c \
+	src/ft_calloc.c \
+	src/ft_bzero.c
 
 OBJECTS = $(SOURCES:.c=.o)
 
@@ -21,7 +21,7 @@ all: $(NAME)
 $(NAME): $(OBJECTS)
 	ar rcs $(NAME) $(OBJECTS)
 
-%.o: %.c ft_printf.h
+%.o: %.c ft_printf.h 
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:

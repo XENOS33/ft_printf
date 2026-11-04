@@ -85,11 +85,26 @@ Compile your program with library:
 cc main.c -L. -l ftprintf -o program
 ```
 
-### Technical Choices
-#### Variadic Functions
-Explain how va_list, va_start, va_arg and va_end are used to retrieve and process an unknown number of arguments.
+### Technical Overview
 
-#### Algorithm
-Describe how your implementation:
-- Parses the format string.
--
+The implemention is divided into two main components:
+
+- #### Parsing: Iterates through the format string and identifies conversion specifiers.
+- #### Conversion: Dispatches each specifier to its dedicated handler.
+
+Variadic arguments are managed using va_list and the functions provided by stdarg.h.
+
+The implementation uses a modular approach, separating format parsing from individual conversion operations.
+
+No custom data structure is required; argument handling relies on the standard C variadic argument mechanism.
+
+### Resources
+
+- [Understand Printf](https://youtu.be/Hb2m7htiKWM?si=zub4zGvhdAD8MTm9) : Video about how printf work and all necessary tips to know.
+- [DataType in C](https://www.geeksforgeeks.org/c/data-types-in-c/) : Document about how DataType works.
+- [Printf Manual](https://man.developpez.com/man3/printf/) : Learn about how printf work, it's return value and all the conversion type.
+
+#### AI Usage: 
+I use it for the README, for the understanding of Variadic Functions.
+
+This project was created for educational purpose as part of the 42 curriculum.

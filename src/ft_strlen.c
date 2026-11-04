@@ -6,11 +6,11 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/20 11:55:16 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/03 13:41:22 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/03 20:11:00 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf.h"
+#include "../ft_printf.h"
 
 size_t	ft_strlen(const char *s)
 {

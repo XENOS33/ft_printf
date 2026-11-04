@@ -6,11 +6,11 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/30 21:37:08 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/03 13:41:00 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/03 20:10:49 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf.h"
+#include "../ft_printf.h"
 
 static	int	p_point_hex(unsigned long n)
 {

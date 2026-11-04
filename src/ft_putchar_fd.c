@@ -6,11 +6,11 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/23 16:28:14 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/03 13:41:18 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/03 20:10:54 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf.h"
+#include "../ft_printf.h"
 
 void	ft_putchar_fd(char c, int fd)
 {
